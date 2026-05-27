@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0F0F0F] text-[#F5F5F5] font-sans;
+  }
+}
+
+@layer components {
+  .bold-header {
+    @apply text-[clamp(4rem,10vw,110px)] font-[900] leading-[0.8] tracking-tighter uppercase;
+  }
+  
+  .mono-label {
+    @apply text-zinc-500 font-mono text-xs tracking-widest uppercase;
+  }
+
+  .card-zinc {
+    @apply bg-zinc-900/50 border border-zinc-800 p-6;
+  }
+
+  .accent-emerald {
+    @apply bg-emerald-500 text-black font-black uppercase;
+  }
+
+  /* Utility for hiding scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
